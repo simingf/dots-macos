@@ -3,13 +3,13 @@
 # always modal. A newer message replaces the current one; a per-message token stops stale clears.
 #
 # Usage:  tmux-notify.sh "<message>"     # keep it short — shares status-right with the clock + agent count
-#   env:  NOTIFY_SECS    seconds to show (default 1)
+#   env:  NOTIFY_SECS    seconds to show (default 3)
 #         NOTIFY_TARGET  only notify if a client is attached to this pane's session (agent-notify.sh)
 set -u
 
 msg="${1:-}"
 [ -n "$msg" ] || exit 0
-secs="${NOTIFY_SECS:-1}"
+secs="${NOTIFY_SECS:-3}"
 
 # one line only
 msg=$(printf '%s' "$msg" | tr '\n\t' '  ')
