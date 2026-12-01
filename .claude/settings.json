@@ -14,7 +14,9 @@
       "mcp__mcp-gateway-gcalendar",
       "mcp__mcp-gateway-gdrive",
       "mcp__mcp-gateway-mosaic_mds",
-      "mcp__mcp-gateway-atlassian"
+      "mcp__mcp-gateway-atlassian",
+      "mcp__mcp-gateway-elasticsearch",
+      "mcp__mcp-gateway-victoriametrics"
     ],
     "deny": []
   },
