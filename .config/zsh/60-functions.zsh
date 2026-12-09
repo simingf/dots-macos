@@ -255,19 +255,28 @@ p() {
     python3 "$@"
 }
 
-# cpterm: copy the previous command + its output (scrollback back to the last
-# `❯ ` / `zsh|` prompt). tmux-only: needs capture-pane.
-cpterm() {
+# cphist [N]: copy the last N commands + their output (scrollback back to the
+# Nth-last `❯ ` / `zsh|` prompt; default 1). tmux-only: needs capture-pane.
+cphist() {
+    if [[ $1 == (-h|--help) ]]; then
+        echo "usage: cphist [N]  copy the last N commands + output (default 1)"
+        return 0
+    fi
     if [[ -z $TMUX ]]; then
         echo "Not in a tmux session" >&2
         return 1
     fi
+    local n=${1:-1}
+    if [[ $n != <1-> ]]; then
+        echo "usage: cphist [N]  copy the last N commands + output (default 1)" >&2
+        return 1
+    fi
     local lines=("${(@f)$(tmux capture-pane -pJ -S - -t "$TMUX_PANE")}") i
     for (( i = $#lines - 1; i > 0; i-- )); do
-        [[ $lines[i] == ('❯ '|'zsh|')* ]] && break
+        [[ $lines[i] == ('❯ '|'zsh|')* ]] && (( --n == 0 )) && break
     done
     if (( ! i )); then
-        echo "No previous prompt in scrollback" >&2
+        echo "Fewer than ${1:-1} previous prompts in scrollback" >&2
         return 1
     fi
     print -rl -- "${(@)lines[i,-2]}" | pbcopy
