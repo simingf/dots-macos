@@ -51,6 +51,11 @@
             "type": "command",
             "command": "sh ~/.claude/hooks/agent-status.sh AskUserQuestion",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "python3 ~/git/roblox/meta/skills/scripts/slack_me.py hook",
+            "timeout": 5
           }
         ]
       }
