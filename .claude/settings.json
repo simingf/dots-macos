@@ -191,12 +191,17 @@
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
   },
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": true
+  },
+  "viewMode": "focus",
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "theme": "custom:rose-pine",
   "verbose": false,
-  "viewMode": "focus",
-  "enabledPlugins": {
-    "rust-analyzer-lsp@claude-plugins-official": true
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
   }
 }
