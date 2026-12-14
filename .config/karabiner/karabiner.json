@@ -9538,7 +9538,7 @@
                         ]
                     },
                     {
-                        "description": "Roblox: undo the Colemak-DH device remap (back to QWERTY)",
+                        "description": "Roblox (Player + Studio): undo the Colemak-DH device remap (back to QWERTY)",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -9546,7 +9546,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9570,7 +9571,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9594,7 +9596,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9618,7 +9621,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9642,7 +9646,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9666,7 +9671,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9690,7 +9696,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9714,7 +9721,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9738,7 +9746,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9762,7 +9771,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9786,7 +9796,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9810,7 +9821,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9834,7 +9846,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9858,7 +9871,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9882,7 +9896,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9906,7 +9921,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9930,7 +9946,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9954,7 +9971,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -9978,7 +9996,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -10002,7 +10021,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -10026,7 +10046,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
@@ -10050,7 +10071,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.roblox\\.RobloxPlayer$"
+                                            "^com\\.roblox\\.RobloxPlayer$",
+                                            "^com\\.Roblox\\.RobloxStudio$"
                                         ]
                                     }
                                 ],
