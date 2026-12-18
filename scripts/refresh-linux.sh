@@ -25,10 +25,16 @@ zbefore=$(zheads)
 zlog=$(mktemp)
 zsh -c 'source ~/.local/share/zinit/zinit.git/zinit.zsh && GIT_PAGER=cat PAGER=cat zinit update --parallel' >"$zlog" 2>&1 &
 zpid=$!
-# nvim exits 0 even when a plugin's fetch/checkout fails — check lazy's task errors.
+# nvim exits 0 even when a plugin's fetch/checkout fails — check lazy's task errors. Then install any
+# missing mason servers: mason-lspconfig's ensure_installed skips headless nvim, and step 2 vendors
+# from those packages (headless :MasonInstall blocks, and exits 1 on failure).
 nvim --headless +"Lazy! sync" +'lua local P, bad = require("lazy.core.plugin"), {}
   for n, p in pairs(require("lazy.core.config").plugins) do if P.has_errors(p) then bad[#bad + 1] = n end end
-  if #bad > 0 then io.stderr:write("Lazy! sync failed: " .. table.concat(bad, ", ") .. "\n") vim.cmd("cquit 1") end' +qa
+  if #bad > 0 then io.stderr:write("Lazy! sync failed: " .. table.concat(bad, ", ") .. "\n") vim.cmd("cquit 1") end' \
+  +'lua local want, map, reg = require("mason-lspconfig.settings").current.ensure_installed,
+    require("mason-lspconfig").get_mappings().lspconfig_to_package, require("mason-registry")
+  local m = {} for _, s in ipairs(want) do if not reg.is_installed(map[s]) then m[#m + 1] = map[s] end end
+  if #m > 0 then vim.cmd("MasonInstall " .. table.concat(m, " ")) end' +qa
 zst=0; wait "$zpid" || zst=$?
 cat "$zlog"; rm -f "$zlog"
 [ "$zst" -eq 0 ] || { echo "zinit update failed (exit $zst)" >&2; exit 1; }
