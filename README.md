@@ -2,7 +2,7 @@
 
 macOS dotfiles. **Source of truth** for two sibling repos:
 
-- [dots-linux](https://github.rbx.com/Roblox/dots-linux) — Coder Linux dev boxes (`*.coder`).
+- [dots-linux](https://github.rbx.com/sfeng/dots-linux) — Coder Linux dev boxes (`*.coder`).
 - [dots-windows](https://github.com/simingf/dots-windows) — personal Windows machine.
 
 Operational details (sync workflow, sync contract, editing conventions) live in [`CLAUDE.md`](./CLAUDE.md).

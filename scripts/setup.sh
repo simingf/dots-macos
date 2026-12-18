@@ -2,9 +2,18 @@
 set -uo pipefail
 # No `set -e`: a failing step (renamed cask, network blip, cargo build) is recorded and
 # the rest still run; the list is printed at the end (exit 1). Only Homebrew is fatal.
+# Output is trimmed (brew/cargo/git/npm quiet flags) but errors and warnings still print.
 failures=()
+_last_err=
+on_err() {  # line command function-depth
+  local depth=${3:-0}
+  # A failing function re-fires at each caller with the same (stale) command: count it once.
+  if [ "${_last_err%|*}" = "$2" ] && [ "$depth" -lt "${_last_err##*|}" ]; then _last_err="$2|$depth"; return; fi
+  _last_err="$2|$depth"
+  failures+=("line $1: $2")
+}
 set -E
-trap 'failures+=("line $LINENO: $BASH_COMMAND")' ERR
+trap 'on_err "$LINENO" "$BASH_COMMAND" "${FUNCNAME[@]+${#FUNCNAME[@]}}"' ERR
 
 DOTS="$(cd "$(dirname "$0")/.." && pwd)"
 [ -f "$DOTS/Brewfile" ] || { echo "Error: DOTS=$DOTS doesn't look like dots-macos" >&2; exit 1; }
@@ -31,7 +40,7 @@ fi
 command -v brew >/dev/null 2>&1 || { echo "Error: Homebrew install failed" >&2; exit 1; }
 
 # stow runs before brew bundle
-brew install stow 2>/dev/null || true
+brew list stow >/dev/null 2>&1 || brew install --quiet stow
 
 step "Disable press-and-hold (tilde key)"
 defaults write -g ApplePressAndHoldEnabled -bool false
@@ -124,8 +133,8 @@ sed -n 's/^tap "\([^"]*\)".*/\1/p' "$DOTS/Brewfile" | while IFS= read -r tap; do
   brew tap "$tap" 2>/dev/null || true
   brew trust "$tap" 2>/dev/null || true
 done
-brew bundle install --file="$DOTS/Brewfile"
-brew bundle cleanup --force --file="$DOTS/Brewfile"
+brew bundle install --quiet --file="$DOTS/Brewfile"
+brew bundle cleanup --quiet --force --file="$DOTS/Brewfile"
 eval "$(brew shellenv)"
 
 step "git-lfs install"
@@ -178,35 +187,35 @@ step "Sibling dotfile repos"
 # After the PATs: both remotes are private. No prompt, so a missing PAT fails fast.
 clone_sibling() {  # url dir
   if [ -d "$2/.git" ]; then echo "  $2 ✓"; return; fi
-  GIT_TERMINAL_PROMPT=0 git clone "$1" "$2"
+  GIT_TERMINAL_PROMPT=0 git clone -q "$1" "$2"
 }
-clone_sibling https://github.rbx.com/Roblox/dots-linux.git "$HOME/dots-linux"
+clone_sibling https://github.rbx.com/sfeng/dots-linux.git "$HOME/dots-linux"
 clone_sibling https://github.com/simingf/dots-windows.git  "$HOME/dots-windows"
 
 step "Rust toolchain (rustup)"
-rustup default stable
+rustup -q default stable
 # Homebrew's rustup makes no ~/.cargo/bin proxies
 if cargo_bin=$(rustup which cargo); then export PATH="$(dirname "$cargo_bin"):$PATH"; fi
 
 step "cargo-update (cargo) — lets topgrade upgrade cargo-installed bins"
 command -v cargo-install-update >/dev/null 2>&1 || \
-  cargo install cargo-update --locked 2>&1 | grep -v "be sure to add"
+  cargo install cargo-update --locked -q 2>&1 | { grep -v "be sure to add" || true; }
 
 step "spotify_player (cargo)"
 command -v spotify_player >/dev/null 2>&1 || \
-  cargo install spotify_player --features image,notify --locked 2>&1 | grep -v "be sure to add"
+  cargo install spotify_player --features image,notify --locked -q 2>&1 | { grep -v "be sure to add" || true; }
 
 step "ani-cli (not in Homebrew)"
 if ! command -v ani-cli >/dev/null 2>&1; then
   anicli_tmp=$(mktemp -d)
   trap '/bin/rm -rf "$anicli_tmp"' EXIT
-  git clone --depth=1 https://github.com/pystardust/ani-cli.git "$anicli_tmp/ani-cli"
+  git clone -q --depth=1 https://github.com/pystardust/ani-cli.git "$anicli_tmp/ani-cli"
   install -m 0755 "$anicli_tmp/ani-cli/ani-cli" "$(brew --prefix)/bin/ani-cli"
 fi
 
 step "mermaid-cli (npm — snacks.image mermaid diagram rendering in nvim)"
 if command -v npm >/dev/null 2>&1 && ! command -v mmdc >/dev/null 2>&1; then
-  npm install -g @mermaid-js/mermaid-cli
+  npm install -g --no-fund --no-audit --no-update-notifier @mermaid-js/mermaid-cli
 fi
 
 step "Default file handlers (Launch Services plist)"
