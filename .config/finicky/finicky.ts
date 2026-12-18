@@ -1,8 +1,8 @@
 // Finicky: route every external link to the work Chrome profile.
-// Profile folder name comes from chrome://version → "Profile Path".
+// Profile = Chrome's display name (Finicky's "Available profiles" error lists them), not the folder name.
 export default {
   defaultBrowser: {
     name: "Google Chrome",
-    profile: "Default",
+    profile: "Work",
   },
 };

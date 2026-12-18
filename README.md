@@ -148,7 +148,7 @@ The LG has no DDC/CI toggle (always on) and ignores standard input switching, so
 
 ### Set Finicky as default browser
 
-Open `/Applications/Finicky.app` once to accept default-browser (or System Settings → Desktop & Dock → Default web browser). `~/.config/finicky/finicky.ts` is already symlinked and routes every link to the `Default` Chrome profile (work). Edit `profile` if Chrome renumbers folders.
+Open `/Applications/Finicky.app` once to accept default-browser (or System Settings → Desktop & Dock → Default web browser). `~/.config/finicky/finicky.ts` is already symlinked and routes every link to the `Work` Chrome profile. `profile` is the Chrome display name — if renamed, Finicky's error lists the available ones.
 
 ### Paid casks
 
