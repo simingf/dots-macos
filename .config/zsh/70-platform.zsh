@@ -24,7 +24,7 @@ alias dotsl='builtin cd ~/dots-linux'
 alias dotsw='builtin cd ~/dots-windows'
 
 # updates
-alias up='topgrade --yes --no-retry && pullrepos'
+alias up='topgrade --yes --no-ask-retry && pullrepos'
 alias bup='brew update && brew upgrade && brew cleanup && brew autoremove'
 alias zup="zinit self-update && zinit update --all && zinit cclear"
 
