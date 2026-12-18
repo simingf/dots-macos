@@ -15,7 +15,7 @@ cd ~/dots-macos && stow . --target ~     # symlinks into $HOME
 brew bundle install --file=~/dots-macos/Brewfile
 ```
 
-`scripts/setup.sh` does the full bootstrap (the above plus `rustup`, `cargo install spotify_player`, [ani-cli](https://github.com/pystardust/ani-cli) — not in Homebrew, copied into `$(brew --prefix)/bin` — and cloning `~/dots-linux` + `~/dots-windows`). A failing step doesn't stop the rest; failures are listed at the end, and re-running is safe.
+`scripts/setup.sh` does the full bootstrap (the above plus `rustup`, `cargo install spotify_player`, [ani-cli](https://github.com/pystardust/ani-cli) — not in Homebrew, copied into `$(brew --prefix)/bin` — cloning `~/dots-linux` + `~/dots-windows`, and the work repos in `roblox/repos.txt` into `~/git/roblox/` via `scripts/setup-roblox.sh`). A failing step doesn't stop the rest; failures are listed at the end, and re-running is safe.
 
 ## Layout
 
@@ -56,6 +56,7 @@ dots-macos/
 │   ├── refresh-linux.sh           # one-shot: update Mac plugins → vendor → sync → commit + push both repos
 │   ├── refresh-linux-vendored.sh  # rsync vendored plugins + binaries into dots-linux
 │   ├── setup.sh                   # full bootstrap (brew, rustup, cargo, ani-cli, plists, PATs)
+│   ├── setup-roblox.sh            # clone roblox/repos.txt into ~/git/roblox/<section>/ (--save to snapshot; shared with linux)
 │   ├── check-brew-sync.sh, sync-brew.sh  # Brewfile drift helpers
 │   ├── duti.conf                  # default app associations (used by setup.sh)
 │   ├── iina-cli-activate.sh       # open IINA via /usr/bin/open (GUI apps from tmux)
@@ -78,6 +79,7 @@ dots-macos/
 │   └── tmux-notify.sh             # transient status-bar notification
 │                                  # (all tmux-* + agent-detection/ + lazygit-tmux-edit.yml → linux)
 ├── manual/                        # not stowed: preferences/ (app plists, cp'd by setup.sh) + configs to import by hand
+├── roblox/                        # not stowed: repos.txt (`<section> <url>`) + CLAUDE.md for ~/git/roblox (→ linux)
 ├── learnings/                     # debugging write-ups
 ├── archive/                       # retired features (agent-sidebar/)
 ├── KEYBINDS.md                    # keybind registry (mnei schema, ⌘ shortcuts, tmux, lazygit, AeroSpace)

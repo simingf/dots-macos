@@ -192,6 +192,10 @@ clone_sibling() {  # url dir
 clone_sibling https://github.rbx.com/sfeng/dots-linux.git "$HOME/dots-linux"
 clone_sibling https://github.com/simingf/dots-windows.git  "$HOME/dots-windows"
 
+step "Work repos (~/git/roblox)"
+# After the PATs. Clones roblox/repos.txt; skips anything already on disk.
+"$DOTS/scripts/setup-roblox.sh"
+
 step "Rust toolchain (rustup)"
 rustup -q default stable
 # Homebrew's rustup makes no ~/.cargo/bin proxies
