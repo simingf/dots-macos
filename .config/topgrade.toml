@@ -7,7 +7,8 @@ sudo_loop = true
 
 # claude_code / cursor / pi / claude_code_plugins / codex: wrapped/sandboxed installs, self-update fails
 # containers: don't auto-pull docker images
-disable = ["claude_code", "containers", "cursor", "pi", "claude_code_plugins", "codex"]
+# system: macOS softwareupdate (slow; done via System Settings instead)
+disable = ["claude_code", "containers", "system", "cursor", "pi", "claude_code_plugins", "codex"]
 
 assume_yes = true
 
