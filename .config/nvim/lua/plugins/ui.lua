@@ -404,9 +404,14 @@ return {
 			end
 			-- • progress()/error() leave image buffers 'modified' (save prompt on close, E37
 			--   on :edit); they're read-only, so keep them unmodified
-			vim.api.nvim_create_autocmd("BufModifiedSet", {
+			--   (nvim 0.13 removed BufModifiedSet in favor of OptionSet "modified"; older
+			--   nvim on the other hosts only fires OptionSet for :set, so pick by version)
+			local has_bms = vim.fn.exists("##BufModifiedSet") == 1
+			vim.api.nvim_create_autocmd(has_bms and "BufModifiedSet" or "OptionSet", {
 				group = vim.api.nvim_create_augroup("snacks_image_unmodified", { clear = true }),
+				pattern = not has_bms and "modified" or nil,
 				callback = function(ev)
+					ev.buf = has_bms and ev.buf or vim.api.nvim_get_current_buf()
 					if vim.bo[ev.buf].filetype == "image" and vim.bo[ev.buf].modified then
 						vim.bo[ev.buf].modified = false
 					end
