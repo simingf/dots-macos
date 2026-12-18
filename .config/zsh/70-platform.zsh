@@ -3,7 +3,14 @@
 
 # general aliases
 alias f='open .'
-alias pwd='pwd | tee >(pbcopy)'
+# pwd also copies to the clipboard, but only when shown on a terminal. (The old
+# `alias pwd='pwd | tee >(pbcopy)'` turned `pwd -P >file` into `tee -P`: a stray
+# file named -P in the cwd, written by Claude Code's cwd tracking.)
+pwd() {
+    builtin pwd "$@" || return
+    [[ -t 1 ]] && builtin pwd "$@" | pbcopy
+    return 0
+}
 alias icat="kitten icat"
 alias top="btop"
 alias astro='astroterm --color --constellations --unicode --braille --metadata --city "San Francisco"'
