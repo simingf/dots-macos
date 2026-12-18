@@ -158,7 +158,7 @@ Alcove, AlDente, Alfred, AltTab, BetterTouchTool, Clop, LookAway, Shottr
 
 ### App Store
 
-- **Paid**: Klack, Yoink
+- **Paid**: Klack, Things 3, Yoink
 - **Free**: Googly Eyes, Xcode (not installed)
 
 ### Casks (not installed)
