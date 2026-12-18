@@ -11,6 +11,7 @@ tap "haimgel/tools", trusted: true
 tap "hashicorp/tap", trusted: true
 tap "jandedobbeleer/oh-my-posh", trusted: true
 tap "nikitabobko/tap", trusted: true
+tap "noahelhadedy/tap", trusted: true
 
 # ---- Formulae ----
 brew "aria2"
@@ -90,13 +91,13 @@ cask "bitwarden"
 cask "blackhole-2ch"
 cask "clop"
 cask "coder/coder/coder-desktop"
-cask "cursor"
 cask "discord"
-cask "double-shot"
+cask "noahelhadedy/tap/double-shot"
 cask "finicky"
 cask "font-jetbrains-mono-nerd-font"
 cask "ghostty"
 cask "git-credential-manager"
+cask "grok-build-app"
 cask "iina"
 cask "istherenet"
 cask "karabiner-elements"
