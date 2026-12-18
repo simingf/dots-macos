@@ -15,7 +15,7 @@ cd ~/dots-macos && stow . --target ~     # symlinks into $HOME
 brew bundle install --file=~/dots-macos/Brewfile
 ```
 
-`scripts/setup.sh` does the full bootstrap (the above plus `rustup`, `cargo install spotify_player`, and [ani-cli](https://github.com/pystardust/ani-cli) — the last not in Homebrew, copied into `$(brew --prefix)/bin`).
+`scripts/setup.sh` does the full bootstrap (the above plus `rustup`, `cargo install spotify_player`, [ani-cli](https://github.com/pystardust/ani-cli) — not in Homebrew, copied into `$(brew --prefix)/bin` — and cloning `~/dots-linux` + `~/dots-windows`). A failing step doesn't stop the rest; failures are listed at the end, and re-running is safe.
 
 ## Layout
 

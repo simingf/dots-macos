@@ -1,10 +1,22 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -uo pipefail
+# No `set -e`: a failing step (renamed cask, network blip, cargo build) is recorded and
+# the rest still run; the list is printed at the end (exit 1). Only Homebrew is fatal.
+failures=()
+set -E
+trap 'failures+=("line $LINENO: $BASH_COMMAND")' ERR
 
 DOTS="$(cd "$(dirname "$0")/.." && pwd)"
 [ -f "$DOTS/Brewfile" ] || { echo "Error: DOTS=$DOTS doesn't look like dots-macos" >&2; exit 1; }
 
 step() { echo "==> $*"; }
+
+step "Sudo keepalive (before Homebrew: its installer drops sudo on exit unless it was already active)"
+sudo -v
+while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
+# brew runs `sudo --reset-timestamp` per process (re-prompting per cask) unless this
+# internal var says sudo was already checked.
+export HOMEBREW_SUDO_CHECKED=1
 
 step "Install Homebrew"
 if ! command -v brew >/dev/null 2>&1; then
@@ -16,13 +28,7 @@ if [ -x /opt/homebrew/bin/brew ]; then
 elif [ -x /usr/local/bin/brew ]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
-
-step "Sudo keepalive (for cask installs)"
-sudo -v
-while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
-# brew runs `sudo --reset-timestamp` per process (re-prompting per cask) unless this
-# internal var says sudo was already checked.
-export HOMEBREW_SUDO_CHECKED=1
+command -v brew >/dev/null 2>&1 || { echo "Error: Homebrew install failed" >&2; exit 1; }
 
 # stow runs before brew bundle
 brew install stow 2>/dev/null || true
@@ -168,10 +174,19 @@ heal_gh() {    # host user
 heal_gh github.com     sfeng-roblox
 heal_gh github.rbx.com sfeng
 
+step "Sibling dotfile repos"
+# After the PATs: both remotes are private. No prompt, so a missing PAT fails fast.
+clone_sibling() {  # url dir
+  if [ -d "$2/.git" ]; then echo "  $2 ✓"; return; fi
+  GIT_TERMINAL_PROMPT=0 git clone "$1" "$2"
+}
+clone_sibling https://github.rbx.com/Roblox/dots-linux.git "$HOME/dots-linux"
+clone_sibling https://github.com/simingf/dots-windows.git  "$HOME/dots-windows"
+
 step "Rust toolchain (rustup)"
 rustup default stable
 # Homebrew's rustup makes no ~/.cargo/bin proxies
-export PATH="$(rustup which cargo | xargs dirname):$PATH"
+if cargo_bin=$(rustup which cargo); then export PATH="$(dirname "$cargo_bin"):$PATH"; fi
 
 step "cargo-update (cargo) — lets topgrade upgrade cargo-installed bins"
 command -v cargo-install-update >/dev/null 2>&1 || \
@@ -285,6 +300,11 @@ cat > "$alfred_prefs" <<AJSON
 }
 AJSON
 
+step "Strip declawd's PATH line from .zshrc"
+# declawd's installer appends it; 00-env.zsh already adds ~/.local/bin. Edit the repo
+# file, not ~/.zshrc (perl -i would replace the symlink with a copy).
+perl -0pi -e 's/\n*# Added by declawd\nexport PATH="\$HOME\/\.local\/bin:\$PATH"\n/\n/' "$DOTS/.zshrc"
+
 step "App preferences (defaults import)"
 for plist in "$DOTS"/manual/preferences/*.plist; do
   [ -f "$plist" ] || continue
@@ -304,3 +324,10 @@ Done. Manual steps remaining:
   - Online: ZoomHider
   - Re-launch AlDente and AltTab to pick up imported preferences
 EOF
+
+if [ ${#failures[@]} -gt 0 ]; then
+  echo
+  echo "⚠ ${#failures[@]} failed command(s) — fix, then re-run setup.sh (safe to repeat):"
+  printf '  %s\n' "${failures[@]}"
+  exit 1
+fi
