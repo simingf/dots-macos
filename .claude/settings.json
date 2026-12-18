@@ -200,13 +200,13 @@
     "rust-analyzer-lsp@claude-plugins-official": true
   },
   "viewMode": "focus",
-  "tui": "fullscreen",
-  "skipDangerousModePermissionPrompt": true,
-  "theme": "custom:rose-pine",
-  "verbose": false,
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high"
     }
-  }
+  },
+  "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "custom:rose-pine",
+  "verbose": false
 }
