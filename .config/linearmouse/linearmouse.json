@@ -1,5 +1,5 @@
 {
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.11.1",
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.13.0",
   "schemes" : [
     {
       "buttons" : {
@@ -14,18 +14,16 @@
         }
       },
       "pointer" : {
-        "acceleration" : "unset",
+        "acceleration" : 2.5,
         "disableAcceleration" : false,
         "redirectsToScroll" : false,
-        "speed" : "unset"
+        "speed" : 0.5
       },
       "scrolling" : {
-        "acceleration" : 3,
+        "acceleration" : 2,
         "distance" : "auto",
         "smoothed" : {
-          "vertical" : {
-            "enabled" : false
-          }
+          "enabled" : false
         },
         "speed" : 0
       }
