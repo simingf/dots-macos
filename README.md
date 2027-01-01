@@ -173,8 +173,8 @@ Alcove, AlDente, Alfred, AltTab, BetterTouchTool, Clop, LookAway, Shottr
 
 Managed via Jamf Self Service or auto-installed by Roblox IT:
 
-- **Self Service**: Google Chrome, Docker Desktop, VS Code, Zoom, JetBrains Rider, Roblox Player, Roblox Studio
-- **Auto-managed**: Falcon, GlobalProtect, Jamf Self Service, Roscan, Santa, Slack
+- **Self Service**: Docker Desktop, VS Code, JetBrains Rider, Roblox Player, Roblox Studio
+- **Auto-managed**: 1Password, Claude, Code42-AAT, Cursor (declawd), declawd, Falcon, Gen AI Usage, GlobalProtect, Google Chrome, Jamf Self Service, Okta Verify, Roscan, Santa, Sasquatch, Slack, Zoom
 
 ### xclient.info / 52mac.com / macked.app
 
