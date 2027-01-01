@@ -26,7 +26,8 @@ consistently in **both nvim and tmux copy-mode**:
 Modifier prefix per system: **nvim** `<leader>` = Space · **tmux** prefix = `C-Space` · **AeroSpace** = `alt`.
 
 **Hold-to-lead** (ghostty only, `scripts/karabiner-hold-leaders.py`): while right ⌘ is held, Karabiner
-sends `C-Space` before every key; right ⌥ sends Space. Chain binds by keeping it held; release in any
+sends `C-Space` before every key (as F18 → ghostty `\e[9018~` → tmux `prefix2`: a real ⌃Space is the macOS
+input-source switch); right ⌥ sends Space. Chain binds by keeping it held; release in any
 order; no tap action. Holding replaces repeat binds: tmux has no `-r` binds (`repeat-time 0`) and
 nvim no repeatable leader maps. Multi-key leader maps still work held (`<leader>t<leader>t` arrives and
 `keymaps.lua` maps `<leader>{prefix}<leader>` back to `<leader>{prefix}`).
