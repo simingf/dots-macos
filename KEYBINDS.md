@@ -283,6 +283,9 @@ default on `m`/`n`/`e`/`i`/`h`/`j`/`k`/`l` (either case) trades with its partner
 | `h` · `H` | rebase options menu · merge options (files) / merge into current (branches) | `m` · `M` |
 | `l` | ignore file · interactive rebase · git-flow · submodule init | `i` |
 | `J` | branches: move commits to new branch | `N` |
+| `k` | branches: show/hide in commit graph | `e` |
+| `m` / `i` | main view: previous / next hunk | `h` / `l` |
+| `H` | main view: find matching diff line | `M` |
 
 ---
 

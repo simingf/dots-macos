@@ -1,7 +1,8 @@
 gui:
-  portraitMode: never   # auto stacks panels at <=84 cols (prefix g sidebar, dotslg thirds)
+  portraitMode: never # auto stacks panels at <=84 cols (prefix g sidebar, dotslg thirds)
   sidePanelWidth: 0.4
-  commitHashLength: 0   # hash still shows in the selected commit's main-panel header
+  separateStagedAndUnstagedFiles: false # 0.69+: keep the single files list
+  commitHashLength: 0 # hash still shows in the selected commit's main-panel header
   theme:
     activeBorderColor:
       - '#ceacf6'
@@ -27,16 +28,19 @@ gui:
 # Colemak-DH mnei schema (KEYBINDS.md): every default binding on m/n/e/i/h/j/k/l (either case) swaps
 # m↔h n↔j e↔k i↔l. A pure permutation, so no new conflicts: n/e down/up, m/i prev/next panel,
 # j/J next/prev match, k edit, h rebase menu, l ignore/interactive-rebase/gitflow/init.
+git:
+  log:
+    wholeGraphBranches: all # 0.69+: whole graph shows every branch + tag, as before
 keybinding:
   universal:
-    prevItem-alt: e
-    nextItem-alt: 'n'
-    prevBlock-alt: m
-    nextBlock-alt: i
+    prevItem: [<up>, e]
+    nextItem: [<down>, 'n']
+    prevBlock: [<left>, m, <backtab>]
+    nextBlock: [<right>, i, <tab>]
     scrollLeft: M
     scrollRight: I
-    scrollUpMain-alt1: E
-    scrollDownMain-alt1: 'N'
+    scrollUpMain: [<pgup>, E, <ctrl+u>]
+    scrollDownMain: [<pgdown>, 'N', <ctrl+d>]
     nextMatch: j
     prevMatch: J
     new: j
@@ -49,11 +53,15 @@ keybinding:
     mergeIntoCurrentBranch: H
     moveCommitsToNewBranch: J
     viewGitFlowOptions: l
+    toggleShowInGraph: k
   commits:
     startInteractiveRebase: l
   main:
+    prevHunk: [<left>, m]
+    nextHunk: [<right>, i]
     prevFile: J
     nextFile: j
     editSelectHunk: K
+    findMatchingDiffLine: H
   submodules:
     init: l
