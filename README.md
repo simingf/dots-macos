@@ -167,7 +167,7 @@ Alcove, AlDente, Alfred, AltTab, BetterTouchTool, Clop, LookAway, Shottr
 
 ### Download online
 
-- **Free**: ZoomHider, Mousecape (not installed), Stacher (not installed)
+- **Free**: ScreenZen, ZoomHider, Mousecape (not installed), Stacher (not installed)
 
 ### Jamf (Roblox IT)
 
